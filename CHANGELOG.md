@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.2] - 2026-12-03
+
+- Align documentation and CI maintenance with the published FIM package.
+
 ## [0.2.0] — 2026-11-01
 
 - Limite agregado de bytes `--max-total-bytes` (padrão 1 GiB; máximo 4 GiB), sem silently-skipped arquivos: falha completa com exit 2 caso excedido.
