@@ -7,7 +7,7 @@
 
 **Monitoramento de integridade de arquivos com SHA-256 e bases de referência autenticadas por HMAC-SHA256.** Uma ferramenta de linha de comando, sem dependências de execução externas, destinada a administradores, desenvolvedores, analistas de segurança e equipes Blue Team.
 
-> **Estado do código:** `0.2.0` (beta pública); a release GitHub oficial é publicada separadamente. A versão `v0.1.1` foi o último lançamento anterior. Segurança é uma propriedade que precisa ser verificada continuamente. O projeto ainda não passou por auditoria independente; não utilize como única proteção de produção.
+> **Estado do código:** beta pública; consulte a [release oficial atual](https://github.com/felipewatter/sentinel-fim/releases/latest). A migração da série v0.1.x para v0.2.0 permanece descrita abaixo. Segurança é uma propriedade que precisa ser verificada continuamente. O projeto ainda não passou por auditoria independente; não utilize como única proteção de produção.
 
 **Repositório oficial:** https://github.com/felipewatter/sentinel-fim
 
