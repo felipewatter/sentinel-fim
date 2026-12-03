@@ -1,4 +1,4 @@
-name: Publish v0.2.1 after validated CI
+name: Publish v0.2.2 after validated CI
 on:
   workflow_run:
     workflows: ['CI']
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: sentinel-fim-v0.2.1
+  group: sentinel-fim-v0.2.2
   cancel-in-progress: false
 jobs:
   publish:
@@ -40,12 +40,13 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TESTED_SHA"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
-          test "$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")" = '0.2.1'
-          if gh release view v0.2.1 --repo "$GH_REPO" >/dev/null 2>&1; then exit 0; fi
-          if git ls-remote --tags origin refs/tags/v0.2.1 | grep -q .; then echo 'Existing tag must never be reused'; exit 1; fi
+          test "$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")" = '0.2.2'
+          if gh release view v0.2.2 --repo "$GH_REPO" >/dev/null 2>&1; then exit 0; fi
+          if git ls-remote --tags origin refs/tags/v0.2.2 | grep -q .; then echo 'Existing tag must never be reused'; exit 1; fi
           python -m pip install 'build>=1.2,<2'
           python -m build --outdir release-assets
           (cd release-assets && sha256sum *.whl *.tar.gz > SHA256SUMS)
-          { echo '# sentinel-fim v0.2.1'; echo; echo 'Changes since v0.2.0:'; git log --format='- %s (%h)' v0.2.0..HEAD; } > release-notes.txt
-          gh release create v0.2.1 release-assets/* --repo "$GH_REPO" --target "$TESTED_SHA" \
-            --title 'sentinel-fim v0.2.1' --notes-file release-notes.txt --latest
+          { echo '# sentinel-fim v0.2.2'; echo; echo 'Changes since v0.2.1:'; git log --format='- %s (%h)' v0.2.1..HEAD; } > release-notes.txt
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
+          gh release create v0.2.2 release-assets/* --repo "$GH_REPO" --target "$TESTED_SHA" \
+            --title 'sentinel-fim v0.2.2' --notes-file release-notes.txt --latest
